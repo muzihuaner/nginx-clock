@@ -1,24 +1,24 @@
 var tzList = {
-	/* # replaced with "Daylight " / "Standard " and @ replaced with "Summer " / empty string */
-	A0: {name: "Alaska #Time", dst: "us", stdo: -9},
-	A1: {name: "Pacific #Time", dst: "us", stdo: -8},
-	A2: {name: "Mountain #Time", dst: "us", stdo: -7},
-	A3: {name: "Central #Time (US/Canada)", dst: "us", stdo: -6},
-	A4: {name: "Eastern #Time (US/Canada)", dst: "us", stdo: -5},
-	A5: {name: "Atlantic #Time", dst: "us", stdo: -4},
-	A6: {name: "Newfoundland #Time", dst: "us", stdo: -3.5},
-	A7: {name: "Western European @Time", dst: "eu", stdo: 0},
-	A8: {name: "Central European @Time", dst: "eu", stdo: 1},
-	A9: {name: "Eastern European @Time", dst: "eu", stdo: 2},
+	/* # is replaced with "夏令" / "标准"; @ is replaced with "夏令" / an empty string */
+	A0: {name: "阿拉斯加#时间", dst: "us", stdo: -9},
+	A1: {name: "太平洋#时间", dst: "us", stdo: -8},
+	A2: {name: "山地#时间", dst: "us", stdo: -7},
+	A3: {name: "北美中部#时间", dst: "us", stdo: -6},
+	A4: {name: "北美东部#时间", dst: "us", stdo: -5},
+	A5: {name: "大西洋#时间", dst: "us", stdo: -4},
+	A6: {name: "纽芬兰#时间", dst: "us", stdo: -3.5},
+	A7: {name: "西欧@时间", dst: "eu", stdo: 0},
+	A8: {name: "中欧@时间", dst: "eu", stdo: 1},
+	A9: {name: "东欧@时间", dst: "eu", stdo: 2},
 	/* Technically not required but those looking for AWST may be surprised
 	 * that it's not located before ACST */
-	A10: {name: "Australian Western #Time", dst: "none", stdo: 8},
-	A11: {name: "Australian Central #Time", dst: "au", stdo: 9.5},
-	A12: {name: "Australian Eastern #Time", dst: "au", stdo: 10},
+	A10: {name: "澳大利亚西部#时间", dst: "none", stdo: 8},
+	A11: {name: "澳大利亚中部#时间", dst: "au", stdo: 9.5},
+	A12: {name: "澳大利亚东部#时间", dst: "au", stdo: 10},
 	/* Quarter-hour UTC offsets not otherwise selectable using the selector */
-	A13: {name: "Nepal Standard Time", dst: "none", stdo: 5.75},
-	A14: {name: "Australian Central Western Time", dst: "none", stdo: 8.75},
-	A15: {name: "Chatham #Time", dst: "au", stdo: 12.75}
+	A13: {name: "尼泊尔标准时间", dst: "none", stdo: 5.75},
+	A14: {name: "澳大利亚中西部时间", dst: "none", stdo: 8.75},
+	A15: {name: "查塔姆#时间", dst: "au", stdo: 12.75}
 };
 function tzselector_init() {
 	/* Restore state of current time zone. */
@@ -27,7 +27,7 @@ function tzselector_init() {
 	var d = document.getElementById("tzselector");
 	var optionElement = document.createElement('option');
 	optionElement.value = "U-9999";
-	optionElement.text = "Local Time";
+	optionElement.text = "本地时间";
 	d.add(optionElement);
 	for (var i=-12; i<=14; i += 0.5) {
 		optionElement = document.createElement('option');
@@ -62,9 +62,9 @@ function getUtcOffsetS(offset) {
 function convertDSTName(name, isDst) {
 	let s = String(name);
 	if (s.indexOf("<") >= 0) {
-		return '[WARNING: POSSIBLE XSS ATTACK!]';
+		return '[警告：可能存在 XSS 攻击！]';
 	}
-	return s.replace(/@/, isDst ? 'Summer ' : '').replace(/#/, isDst ? 'Daylight ' : 'Standard ');
+	return s.replace(/@/, isDst ? '夏令' : '').replace(/#/, isDst ? '夏令' : '标准');
 }
 function getDST(origOffset, type, date, callback) {
 	if (type === null || !this.hasOwnProperty('dst')) {

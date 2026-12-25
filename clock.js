@@ -57,8 +57,8 @@ function set_display_s(f, v) {
 }
 function get_time_from_server_part2(resultJson, correction, latency) {
 	if (resultJson === null) {
-		set_display_s("status", "An unexpected error (" + correction + ") has occurred.");
-		set_display_s("status2", "Click below to resynchronize again");
+		set_display_s("status", "发生意外错误（" + correction + "）。");
+		set_display_s("status2", "请点击下方按钮重新同步。");
 		setTimeout(function() {showResynchronize(true);}, 1000);
 		return;
 	}
@@ -66,7 +66,7 @@ function get_time_from_server_part2(resultJson, correction, latency) {
 	var localTime = get_current_time();
 	/* when local time is lbase, remote time is rbase */
 	server_time = {"lbase": localTime, "rbase": resultJson.time};
-	set_display_s("status", "Latency: " + Math.round(latency) + " ms, Correction: " + Math.round(correction) + " ms");
+	set_display_s("status", "延迟：" + Math.round(latency) + " 毫秒，校正：" + Math.round(correction) + " 毫秒");
 	set_display_s("ipAddr-hide", resultJson.remoteIP);
 	document.getElementById("ipAddr-show").style.display = "inline-block";
 	get_time_diff(true);
@@ -86,7 +86,7 @@ function get_time_from_server(do_clear) {
 	}
 	showResynchronize(false); /* hide the button to prevent repeated clicking */
 	programState.syncActive = false;
-	set_display_s("status2", "Resynchronizing now.");
+	set_display_s("status2", "正在重新同步。");
 	accumulatedServerResults = [];
 	while (xhrObjs.length > 0) {let i = xhrObjs.pop(); if (i instanceof XMLHttpRequest) i.abort();}
 	for (let i = 0; i < xhrNum; i++) {
@@ -149,7 +149,7 @@ function displayTimeToString(time, useAMPM) {
 	var ampm = '';
 	var h = time.getUTCHours();
 	if (useAMPM) {
-		ampm = h >= 12 ? ' p.m.' : ' a.m.';
+		ampm = h >= 12 ? ' 下午' : ' 上午';
 		h = h % 12;
 		if (h === 0) h = 12;
 	}
@@ -159,7 +159,7 @@ function displayTimeToString(time, useAMPM) {
 	return p(h) + h + ':' + p(m) + m + ':' + p(s) + s + ampm;
 }
 function displayDateToString(time) {
-	var daysOfTheWeek = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+	var daysOfTheWeek = ['星期日', '星期一', '星期二', '星期三', '星期四', '星期五', '星期六'];
 	var p = function(m) {return m < 10 ? '0' : ''};
 	var y = time.getUTCFullYear();
 	var m = time.getUTCMonth() + 1;
@@ -192,8 +192,8 @@ function display_time() {
 			var nTimeAdjust = new Date(nTime + "Z");
 			if (!useUTC) nTimeAdjust = new Date(nTimeAdjust.getTime() + 3600000 * tOff);
 			var nTimeStr = displayDateToString(nTimeAdjust) + " " + displayTimeToString(nTimeAdjust, useAMPM);
-			var nextDST = nTime === 'N/A' ? (nOff === -1 ? 'Warning: No DST information!' : '&nbsp;') : 'Next DST: ' +
-				(nOff !== 0 ? 'begins' : 'ends') + ' at ' + nTimeStr + (useUTC ? ' (UTC)' : '');
+			var nextDST = nTime === 'N/A' ? (nOff === -1 ? '警告：缺少夏令时信息！' : '&nbsp;') : '下次夏令时：将于 ' +
+				nTimeStr + (useUTC ? ' (UTC)' : '') + (nOff !== 0 ? ' 开始' : ' 结束');
 			set_display("tzInfo", convertDSTName(data.name, tOff !== 0) + ' (' + getUtcOffsetS(data.stdo + tOff) + ')<br>&nbsp;' + nextDST);
 		};
 		if (data !== undefined && data !== null) {
@@ -210,12 +210,12 @@ function display_time() {
 	if (programState.syncActive) {
 		if (get_time_diff(false)) {
 			programState.syncActive = false;
-			set_display_s("status2", "Local clock drifted, resynchronizing.");
+			set_display_s("status2", "本地时钟发生漂移，正在重新同步。");
 			setTimeout(function() {get_time_from_server(false);}, 2000);
 		} else if (programState.syncCtr <= 0) {
 			get_time_from_server(false);
 		} else {
-			set_display_s("status2", "Resynchronizing in " + --programState.syncCtr + " seconds.");
+			set_display_s("status2", "将在 " + --programState.syncCtr + " 秒后重新同步。");
 		}
 	}
 }

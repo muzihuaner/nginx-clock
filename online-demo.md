@@ -1,61 +1,37 @@
-# FAQs about the Web Clock demo on https://webclock.peterjin.org/
+# 关于 https://webclock.peterjin.org/ 网页时钟演示的常见问题
 
-## What platform does this web clock demo run on?
+## 这个网页时钟演示运行在什么平台上？
 
-GitLab Pages for static content with ~~Google Cloud Functions~~ an actual
-nginx webserver as the backend.
+静态内容使用 GitLab Pages，后端使用 ~~Google Cloud Functions~~ 一个真正的 nginx 网页服务器。
 
-Originally, I was considering the use of nginx on a VPS such as DigitalOcean,
-but it was a bit too expensive for such a simple app \(one HTTP request that
-simply returns the time). We use the Always Free limits; I have not even used
-even one cent of my free trial credit.
+最初，我考虑在 DigitalOcean 等 VPS 上使用 nginx，但对于这样一个简单的应用（一个仅返回时间的 HTTP 请求），费用有点太贵了。我们使用 Always Free 额度；我甚至还没有使用一分钱免费试用额度。
 
-Previously, this project used Google Cloud Functions, but it appears that
-there is a bit of loading time for the Node.js runtime that it uses, and since
-now I have an actual VPS for other stuff, I can use it too for the web clock.
+之前，本项目使用 Google Cloud Functions，但看起来它使用的 Node.js 运行时存在一定的加载时间，而且现在我已经有了一台用于其他用途的 VPS，我也可以用它来运行网页时钟。
 
-And even earlier, this project used Google App Engine. However, there was a
-significant delay of ~5 seconds whenever the server-side API endpoint was
-called, which is unacceptable for a project like this, where latency must be
-kept to a minimum. In addition, there were a lot of unnecessary supplmentary
-files in the Hello World example project.
+更早之前，本项目使用 Google App Engine。然而，每次调用服务端 API 端点时都有大约 5 秒的显著延迟，这对于一个延迟必须保持在最低水平的项目来说是不可接受的。此外，Hello World 示例项目中包含大量不必要的补充文件。
 
-## How accurate is the backend clock?
+## 后端时钟的精度如何？
 
-The Web Clock backend relies on Google's time servers \(as with all Google
-Cloud Platform apps), which should be fairly close to official timekeepers such
-as NIST and USNO.
+网页时钟后端依赖 Google 的时间服务器（与所有 Google Cloud Platform 应用一样），这应该与 NIST 和 USNO 等官方授时机构的时间非常接近。
 
-One drawback of using Google's time servers is the problem of leap smearing.
-The servers that run Google services use
-[leap-smeared time](https://developers.google.com/time/smear), so this clock
-may not be accurate within 12 hours of a leap second event. Even NIST
-[discourages](https://www.nist.gov/pml/time-and-frequency-division/services/internet-time-service-its)
-this behavior.
+使用 Google 时间服务器的一个缺点是闰秒润涂问题。运行 Google 服务的服务器使用[闰秒润涂时间](https://developers.google.com/time/smear)，因此在闰秒事件发生前后 12 小时内，这个时钟可能不准确。甚至 NIST 也[不鼓励](https://www.nist.gov/pml/time-and-frequency-division/services/internet-time-service-its)这种行为。
 
-## Is the source code available for the backend?
+## 后端的源代码可以获取吗？
 
-~~Not at this time. As I'm currently new to Google App Engine, I'm exploiting
-the Hello World example project and replacing the /demo endpoint with the JSON
-response necessary for the web clock.~~
+~~目前还没有。由于我目前对 Google App Engine 还很陌生，我利用了 Hello World 示例项目，用网页时钟所需的 JSON 响应替换了 /demo 端点。~~
 
-[Yes](cloud-function.js).
+[可以](cloud-function.js)。
 
-## Can I use the API endpoint for my own demo?
+## 我可以将这个 API 端点用于自己的演示吗？
 
-This web clock was designed for hosting on your own NTP server, not
-on someone else's server. However, if I decide that I have not nearly reached
-quota limits, I may allow access from other domains.
+这个网页时钟是为托管在您自己的 NTP 服务器上而设计的，而不是托管在别人的服务器上。但是，如果我认为我还没有接近配额限制，可能会允许其他域名访问。
 
-# FAQs about the web clock in general
+# 关于网页时钟的常见问题
 
-## Why don't you use a JS library such as jQuery?
+## 为什么不使用 jQuery 等 JS 库？
 
-It was deemed a little bit excessive since this is only a simple project.
-Plus, it places a dependency on the Internet.
+因为这个项目很简单，使用 jQuery 有点过于庞大。而且还会对互联网产生依赖。
 
-## What's the purpose of the generate\_204 line?
+## generate\_204 这一行的作用是什么？
 
-This is a hidden feature of all Google servers. It returns an empty response,
-and it is used in the web clock specifically to maintain a keepalive connection
-to the backend server, reducing overall latency for the actual time request.
+这是所有 Google 服务器的一个隐藏功能。它返回一个空响应，在网页时钟中专门用于与后端服务器保持 keepalive 连接，从而减少实际时间请求的整体延迟。

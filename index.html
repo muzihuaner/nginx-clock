@@ -4,9 +4,9 @@
 <!-- @!!erase me if demo!!
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' https://apps-vm3.srv.peterjin.org; connect-src 'self' https://apps-vm3.srv.peterjin.org https://apps-vm8.srv.peterjin.org https://vm6-superhost.srv.peterjin.org https://us-central1-webclockbackend.cloudfunctions.net" />
 <link rel="stylesheet" href="https://apps-vm3.srv.peterjin.org/hststrigger.css" />
-<title>Online Web Clock</title>
+<title>在线网页时钟</title>
 @!!erase me if demo!! -->
-<title>Self-Hosted Web Clock</title> <!-- @!!erase me if demo!! -->
+<title>自托管网页时钟</title> <!-- @!!erase me if demo!! -->
 <link rel="stylesheet" href="clock.css" />
 <script type="text/javascript" src="iers.js"></script>
 <script type="text/javascript" src="clock.js"></script>
@@ -16,20 +16,20 @@
 <body>
 <br />
 <div class="main-content">
-<div id="topText">Right now, the current time is:</div>
-<div id="time">No JS?</div>
+<div id="topText">当前时间：</div>
+<div id="time">JavaScript 未启用</div>
 <div id="date">&nbsp;</div>
 <div id="tzInfo">&nbsp;<br />&nbsp;</div><br />
 <div><select id="tzselector"></select></div>
-<p><button id="pjtl-webclock-btn-12hr">12-hr</button> <button id="pjtl-webclock-btn-24hr">24-hr</button></p>
+<p><button id="pjtl-webclock-btn-12hr">12 小时制</button> <button id="pjtl-webclock-btn-24hr">24 小时制</button></p>
 <p id="iersbulcd">&nbsp;</p>
-<p id="resync_control_show_button"><button id="pjtl-webclock-btn-techinfo">Technical Information</button></p>
-<noscript>Please enable JavaScript to use this application.</noscript>
+<p id="resync_control_show_button"><button id="pjtl-webclock-btn-techinfo">技术信息</button></p>
+<noscript>请启用 JavaScript 以使用此应用。</noscript>
 <div id="resync_control">
 <div id="status">&nbsp;</div>
 <div id="status2">&nbsp;</div>
-<p><button id="pjtl-webclock-btn-resync">Resynchronize now</button></p>
-<p>Your IP address is <span id="ipAddr-hide"></span><span id="ipAddr-show"><a id="ipAddr-show-btn" href="">[show IP address]</a></span></p>
+<p><button id="pjtl-webclock-btn-resync">立即重新同步</button></p>
+<p>你的 IP 地址：<span id="ipAddr-hide"></span><span id="ipAddr-show"><a id="ipAddr-show-btn" href="">[显示 IP 地址]</a></span></p>
 </div>
 <hr />
 <p>&copy; 2018-2021 Peter Jin<br />

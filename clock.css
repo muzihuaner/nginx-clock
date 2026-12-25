@@ -72,7 +72,7 @@ a:focus-visible {
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
-	width: min(100% - 40px, 1200px);
+	width: min(100% - 40px, 1360px);
 	min-height: 94px;
 	margin: 0 auto;
 }
@@ -198,11 +198,17 @@ a:focus-visible {
 	position: absolute;
 	right: calc(50% - 35.8vw);
 	bottom: 4px;
-	color: var(--text);
+	padding: 5px 14px;
+	border: 1px solid var(--border);
+	border-radius: 999px;
+	background: var(--surface-muted);
+	color: var(--muted);
 	font-size: clamp(12px, 1.4vw, 18px);
 	font-weight: 500;
 	line-height: 1.25;
 	white-space: nowrap;
+	font-variant-numeric: tabular-nums;
+	transition: border-color 160ms ease, color 160ms ease, background-color 160ms ease;
 }
 
 body[data-clock-format="12"] .clock-date {
@@ -296,13 +302,15 @@ body[data-clock-format="12"] .clock-time {
 
 .details-grid {
 	display: grid;
-	width: min(100% - 40px, 1200px);
-	grid-template-columns: repeat(2, minmax(0, 1fr));
+	width: min(100% - 40px, 1360px);
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	align-items: start;
 	gap: 16px;
 	margin: 18px auto 0;
 }
 
 .detail-card {
+	min-width: 0;
 	padding: 22px 24px;
 }
 
@@ -313,7 +321,6 @@ body[data-clock-format="12"] .clock-time {
 }
 
 .detail-description,
-#iersbulcd,
 #status,
 #status2,
 .ip-address {
@@ -326,8 +333,120 @@ body[data-clock-format="12"] .clock-time {
 	margin: 9px 0 14px;
 }
 
-#iersbulcd {
-	margin: 12px 0 0;
+.bpm-description {
+	margin: 9px 0 12px;
+	color: var(--muted);
+	font-size: 13px;
+	line-height: 1.7;
+}
+
+.ntp-table {
+	width: 100%;
+	margin-top: 10px;
+	border-collapse: separate;
+	border-spacing: 0;
+	border: 1px solid var(--border);
+	border-radius: 10px;
+	overflow: hidden;
+	font-size: 13px;
+}
+
+.ntp-caption {
+	padding: 8px 12px;
+	border-bottom: 1px solid var(--border);
+	background: var(--surface-muted);
+	color: var(--muted);
+	font-size: 12px;
+	text-align: left;
+}
+
+.ntp-table th,
+.ntp-table td {
+	padding: 8px 12px;
+	text-align: left;
+}
+
+.ntp-table th {
+	border-bottom: 1px solid var(--border);
+	background: var(--accent-soft);
+	color: var(--accent-strong);
+	font-size: 12px;
+	font-weight: 600;
+	white-space: nowrap;
+}
+
+.ntp-table tbody tr:not(:last-child) td {
+	border-bottom: 1px solid var(--border);
+}
+
+.ntp-table td {
+	color: var(--muted);
+}
+
+.ntp-table td:first-child {
+	color: var(--text);
+	white-space: nowrap;
+}
+
+.ntp-table.ntp-server td:first-child {
+	white-space: normal;
+	font-family: "Liberation Mono", "DejaVu Sans", "Verdana", "Courier New", sans-serif;
+	font-size: 12px;
+	word-break: break-all;
+}
+
+.ntp-table.bpm td {
+	white-space: nowrap;
+	font-variant-numeric: tabular-nums;
+}
+
+.world-clock-list {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 8px;
+	margin: 14px 0 0;
+	padding: 0;
+	list-style: none;
+}
+
+.world-clock-list li {
+	display: flex;
+	min-width: 0;
+}
+
+.world-clock-list a {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 10px;
+	width: 100%;
+	padding: 10px 12px;
+	border: 1px solid var(--border);
+	border-radius: 10px;
+	background: var(--surface-muted);
+	color: var(--text);
+	font-size: 13px;
+	line-height: 1.3;
+	text-decoration: none;
+	transition: border-color 160ms ease, background-color 160ms ease, color 160ms ease;
+}
+
+.world-clock-list a:hover {
+	border-color: var(--accent);
+	color: var(--accent-strong);
+	background: var(--accent-soft);
+}
+
+.world-clock-list a .time {
+	color: var(--accent-strong);
+	font-family: "Liberation Mono", "DejaVu Sans", "Verdana", "Courier New", sans-serif;
+	font-size: 15px;
+	font-variant-numeric: tabular-nums;
+	letter-spacing: 0.02em;
+}
+
+.world-clock-list a:hover .time {
+	color: inherit;
 }
 
 #resync_control {
@@ -336,13 +455,11 @@ body[data-clock-format="12"] .clock-time {
 	border-top: 1px solid var(--border);
 }
 
-#resync_control p,
-#resync_control_show_button {
+#resync_control p {
 	margin: 12px 0 0;
 }
 
-#resync_control button,
-#resync_control_show_button button {
+#resync_control button {
 	padding: 8px 12px;
 	border: 1px solid var(--border);
 	border-radius: 8px;
@@ -352,8 +469,7 @@ body[data-clock-format="12"] .clock-time {
 	font-size: 13px;
 }
 
-#resync_control button:hover,
-#resync_control_show_button button:hover {
+#resync_control button:hover {
 	border-color: var(--accent);
 	color: var(--accent);
 }
@@ -371,6 +487,7 @@ body[data-clock-format="12"] .clock-time {
 .ip-address a,
 .site-footer a {
 	color: var(--accent-strong);
+	font-weight: 600;
 	text-decoration: none;
 }
 
@@ -380,15 +497,34 @@ body[data-clock-format="12"] .clock-time {
 }
 
 .site-footer {
-	display: flex;
-	flex-wrap: wrap;
-	width: min(100% - 40px, 1200px);
-	justify-content: space-between;
-	gap: 10px 20px;
-	padding: 25px 4px 0;
-	margin: 0 auto;
+	width: min(100% - 40px, 1360px);
+	margin: 32px auto 0;
+	padding-top: 20px;
+	border-top: 1px solid var(--border);
 	color: var(--muted);
 	font-size: 12px;
+}
+
+.footer-inner {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: center;
+	gap: 8px 20px;
+	padding: 0 4px;
+	text-align: center;
+}
+
+.footer-links {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.footer-updated {
+	color: var(--muted);
+	opacity: 0.75;
+	font-variant-numeric: tabular-nums;
 }
 
 noscript {
@@ -396,6 +532,12 @@ noscript {
 	margin-top: 18px;
 	color: #b54735;
 	font-size: 13px;
+}
+
+@media (max-width: 1180px) {
+	.details-grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
 }
 
 @media (max-width: 620px) {
@@ -424,6 +566,7 @@ noscript {
 	.clock-date,
 	body[data-clock-format="12"] .clock-date {
 		position: static;
+		display: inline-block;
 		margin-top: 0;
 		text-align: center;
 		white-space: normal;
@@ -442,15 +585,22 @@ noscript {
 	}
 
 	.timezone-control select {
-		width: 100%;
+		width: 85%;
+        margin: 0 auto;
+		min-width: 0;
+		height: 46px;
+		font-size: 15px;
 	}
 
 	.format-control {
+		display: flex;
 		justify-content: stretch;
+		width: 100%;
 	}
 
 	.format-control button {
 		flex: 1;
+		min-height: 38px;
 	}
 
 	.details-grid {
@@ -458,13 +608,31 @@ noscript {
 		gap: 12px;
 	}
 
+	.world-clock-list {
+		grid-template-columns: 1fr;
+	}
+
 	.detail-card {
 		padding: 19px 0;
 	}
 
+	.ntp-table {
+		font-size: 12px;
+	}
+
+	.ntp-table.ntp-server td:first-child {
+		font-size: 11px;
+	}
+
 	.site-footer {
+		margin-top: 24px;
+		padding-top: 16px;
+	}
+
+	.footer-inner {
 		flex-direction: column;
-		gap: 8px;
+		align-items: center;
+		gap: 6px;
 	}
 }
 

@@ -1,1 +1,0 @@
-isDemo = true;

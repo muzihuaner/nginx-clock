@@ -28,5 +28,7 @@ function iers_bulletin_callback() {
 		useIndex = 1;
 	}
 	displayStr += "DUT1 = " + Number(buldData[useIndex].dut1) + " 秒（自 " + new Date(buldData[useIndex].from * 1000).toISOString().slice(0, 19).replace("T", " ") + " UTC 起）<br />";
-	document.getElementById("iersbulcd").innerHTML = displayStr;
+	var target = document.getElementById("iersbulcd");
+	if (target === null) return;
+	target.innerHTML = displayStr;
 }

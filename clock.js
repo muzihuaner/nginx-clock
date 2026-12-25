@@ -16,10 +16,6 @@ var timeZone = "U-9999";
 function showResynchronize(t) {
 	document.getElementById("pjtl-webclock-btn-resync").disabled = !t;
 }
-function show_resync() {
-	document.getElementById("resync_control").style.display = "block";
-	document.getElementById("resync_control_show_button").style.display = "none";
-}
 /* determine whether window.performance.now is available */
 function try_performance_now() {
 	var testVal = -1234567;

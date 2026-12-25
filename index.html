@@ -1,46 +1,82 @@
 <!DOCTYPE html>
-<html><head>
-<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-<!-- @!!erase me if demo!!
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' https://apps-vm3.srv.peterjin.org; connect-src 'self' https://apps-vm3.srv.peterjin.org https://apps-vm8.srv.peterjin.org https://vm6-superhost.srv.peterjin.org https://us-central1-webclockbackend.cloudfunctions.net" />
-<link rel="stylesheet" href="https://apps-vm3.srv.peterjin.org/hststrigger.css" />
-<title>在线网页时钟</title>
-@!!erase me if demo!! -->
-<title>自托管网页时钟</title> <!-- @!!erase me if demo!! -->
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="快点时间提供精准在线时钟，实时显示当前时间与系统偏差，支持全球时区、12/24 小时制和同步精度查询。" />
+<meta name="keywords" content="快点时间,在线时钟,精准时间,标准时间,北京时间,世界时钟,时区转换,时间同步" />
+<title>快点时间 - 精准在线时钟</title>
+<link rel="icon" href="favicon.ico" type="image/x-icon" />
 <link rel="stylesheet" href="clock.css" />
 <script type="text/javascript" src="iers.js"></script>
 <script type="text/javascript" src="clock.js"></script>
 <script type="text/javascript" src="dst.js"></script>
 <script type="text/javascript" src="tzselector.js"></script>
 </head>
-<body>
-<br />
-<div class="main-content">
-<div id="topText">当前时间：</div>
-<div id="time">JavaScript 未启用</div>
-<div id="date">&nbsp;</div>
-<div id="tzInfo">&nbsp;<br />&nbsp;</div><br />
-<div><select id="tzselector"></select></div>
-<p><button id="pjtl-webclock-btn-12hr">12 小时制</button> <button id="pjtl-webclock-btn-24hr">24 小时制</button></p>
-<p id="iersbulcd">&nbsp;</p>
-<p id="resync_control_show_button"><button id="pjtl-webclock-btn-techinfo">技术信息</button></p>
+<body data-theme="light" data-clock-format="24">
+<div class="page-shell">
+<header class="site-header">
+<a class="brand" href="./" aria-label="快点时间首页">
+<span class="brand-mark" aria-hidden="true"></span>
+<span class="brand-copy"><strong>快点时间</strong><small>精准 · 简洁 · 自托管</small></span>
+</a>
+<button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false">深色模式</button>
+</header>
+
+<main class="main-content">
+<section class="clock-card" aria-label="当前时间">
+<div class="clock-heading">
+<span class="live-indicator" aria-hidden="true"></span>
+<div id="topText">当前精确时间</div>
+</div>
+<div class="time-display">
+<div id="time" class="clock-time" role="timer" aria-live="off">JavaScript 未启用</div>
+<div id="date" class="clock-date">&nbsp;</div>
+</div>
+<div class="clock-accuracy" aria-live="off">
+<p id="system-time-offset">正在校准系统时间偏差…</p>
+<p id="sync-precision">同步精确度将在首次校时后显示。</p>
+</div>
+<div id="tzInfo" class="timezone-info">&nbsp;<br />&nbsp;</div>
+
+<div class="clock-controls">
+<label class="timezone-control" for="tzselector">
+<span>时区</span>
+<select id="tzselector" aria-label="选择时区"></select>
+</label>
+<div class="format-control" role="group" aria-label="时间格式">
+<button id="pjtl-webclock-btn-12hr" type="button" aria-pressed="false">12 小时制</button>
+<button id="pjtl-webclock-btn-24hr" type="button" aria-pressed="true">24 小时制</button>
+</div>
+</div>
 <noscript>请启用 JavaScript 以使用此应用。</noscript>
+</section>
+
+<div class="details-grid">
+<section class="detail-card" aria-labelledby="time-data-heading">
+<div class="detail-heading" id="time-data-heading">时间数据</div>
+<p id="iersbulcd">&nbsp;</p>
+</section>
+<section class="detail-card" aria-labelledby="sync-heading">
+<div class="detail-heading" id="sync-heading">同步与技术信息</div>
+<p class="detail-description">查看时钟校准状态，或手动重新同步。</p>
+<p id="resync_control_show_button"><button id="pjtl-webclock-btn-techinfo" type="button">查看技术信息</button></p>
 <div id="resync_control">
 <div id="status">&nbsp;</div>
 <div id="status2">&nbsp;</div>
-<p><button id="pjtl-webclock-btn-resync">立即重新同步</button></p>
-<p>你的 IP 地址：<span id="ipAddr-hide"></span><span id="ipAddr-show"><a id="ipAddr-show-btn" href="">[显示 IP 地址]</a></span></p>
+<p><button id="pjtl-webclock-btn-resync" type="button">立即重新同步</button></p>
+<p class="ip-address">你的 IP 地址：<span id="ipAddr-hide"></span><span id="ipAddr-show"><a id="ipAddr-show-btn" href="">显示 IP 地址</a></span></p>
 </div>
-<hr />
-<p>&copy; 2018-2021 Peter Jin<br />
-<a href="https://github.com/PHJArea217/nginx-clock">GitHub</a> - <a href="https://gitlab.com/PHJArea217/nginx-clock">GitLab</a></p>
-<p>
-<!-- [LAST UPDATE TIME] -->
-</p>
+</section>
+</div>
+
+<footer class="site-footer">
+<span>&copy; 快点时间</span>
+<span><a href="https://github.com/muzihuaner/nginx-clock">GitHub</a><span aria-hidden="true"> · </span><a href="https://huangetech.github.io">HuanGeTech</a></span>
+<span><!-- [LAST UPDATE TIME] --></span>
+</footer>
+</main>
 </div>
 </body>
-<!-- @!!erase me if demo!!
-<script type="text/javascript" src="demo.js"></script>
-@!!erase me if demo!! -->
 <script type="text/javascript" src="csp.js" defer></script>
 </html>

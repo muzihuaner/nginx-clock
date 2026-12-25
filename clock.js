@@ -10,6 +10,7 @@ var programState = {"startTime": 0, "timerObj": 0, "usePNow": true, "timeDiff": 
 var allowUpdate = true;
 var useAMPM = false;
 var server_time = null;
+var syncPrecisionMs = null;
 var timeZone = "U-9999";
 /* show/hide the "resynchronize now" link */
 function showResynchronize(t) {
@@ -66,6 +67,7 @@ function get_time_from_server_part2(resultJson, correction, latency) {
 	var localTime = get_current_time();
 	/* when local time is lbase, remote time is rbase */
 	server_time = {"lbase": localTime, "rbase": resultJson.time};
+	syncPrecisionMs = latency;
 	set_display_s("status", "延迟：" + Math.round(latency) + " 毫秒，校正：" + Math.round(correction) + " 毫秒");
 	set_display_s("ipAddr-hide", resultJson.remoteIP);
 	document.getElementById("ipAddr-show").style.display = "inline-block";
@@ -160,17 +162,31 @@ function displayTimeToString(time, useAMPM) {
 }
 function displayDateToString(time) {
 	var daysOfTheWeek = ['星期日', '星期一', '星期二', '星期三', '星期四', '星期五', '星期六'];
-	var p = function(m) {return m < 10 ? '0' : ''};
 	var y = time.getUTCFullYear();
 	var m = time.getUTCMonth() + 1;
 	var d = time.getUTCDate();
-	return String(daysOfTheWeek[time.getUTCDay()]) + ' ' + y + '-' + p(m) + m + '-' + p(d) + d;
+	var weekDate = new Date(Date.UTC(y, m - 1, d));
+	var isoDay = weekDate.getUTCDay() || 7;
+	weekDate.setUTCDate(weekDate.getUTCDate() + 4 - isoDay);
+	var weekYear = weekDate.getUTCFullYear();
+	var week = Math.ceil((((weekDate.getTime() - Date.UTC(weekYear, 0, 1)) / 86400000) + 1) / 7);
+	return y + '年' + m + '月' + d + '日' + daysOfTheWeek[time.getUTCDay()] + '，第' + week + '周';
+}
+function displayClockAccuracy(systemTimeOffsetMs) {
+	var offsetSeconds = Number((Math.abs(systemTimeOffsetMs) / 1000).toFixed(1));
+	var offsetText = offsetSeconds === 0 ? '您的系统时间与标准时间一致。' :
+		'您的系统时间' + (systemTimeOffsetMs > 0 ? '快了 ' : '慢了 ') + offsetSeconds.toFixed(1) + ' 秒钟。';
+	set_display_s("system-time-offset", offsetText);
+	if (syncPrecisionMs !== null) {
+		set_display_s("sync-precision", "同步精确度为 ±" + (syncPrecisionMs / 1000).toFixed(3) + " 秒钟。");
+	}
 }
 function display_time() {
 	var newltime = get_current_time();
 	var incr = newltime - server_time.lbase;
 	/* add elapsed time to remote time since request */
 	var newrtime = new Date(server_time.rbase + incr);
+	displayClockAccuracy(new Date().getTime() - newrtime.getTime());
 	var timeTillNextSecond = 1000 - newrtime.getUTCMilliseconds();
 	newrtime.setUTCMilliseconds(0);
 	/* Calculate the time zone offset */
